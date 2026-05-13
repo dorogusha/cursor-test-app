@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agentic IDE Landing</title>
+    <style>
+      :root {
+        --bg: #080b1d;
+        --glow-1: #60a5fa;
+        --glow-2: #34d399;
+        --text: #f8fafc;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Inter, Segoe UI, Arial, sans-serif;
+        color: var(--text);
+        background: radial-gradient(circle at 20% 20%, #13255f 0%, var(--bg) 55%);
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+      }
+
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(2px);
+        animation: drift 8s ease-in-out infinite alternate;
+      }
+
+      .orb.one {
+        width: 220px;
+        height: 220px;
+        background: radial-gradient(circle, #93c5fd, transparent 70%);
+        top: 10%;
+        left: 12%;
+      }
+
+      .orb.two {
+        width: 260px;
+        height: 260px;
+        background: radial-gradient(circle, #6ee7b7, transparent 70%);
+        right: 10%;
+        bottom: 8%;
+        animation-duration: 11s;
+      }
+
+      .orb.three {
+        width: 140px;
+        height: 140px;
+        background: radial-gradient(circle, #a78bfa, transparent 70%);
+        top: 25%;
+        right: 25%;
+        animation-duration: 9.5s;
+      }
+
+      .content {
+        position: relative;
+        z-index: 1;
+        width: min(92vw, 840px);
+        text-align: center;
+        padding: 2rem;
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        border-radius: 24px;
+        background: rgba(15, 23, 42, 0.45);
+        backdrop-filter: blur(8px);
+        box-shadow: 0 0 40px rgba(96, 165, 250, 0.2);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2.2rem, 7vw, 4.3rem);
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        background: linear-gradient(90deg, var(--glow-1), var(--glow-2));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      p {
+        margin-top: 1rem;
+        font-size: clamp(1rem, 2.6vw, 1.4rem);
+        line-height: 1.5;
+        color: #cbd5e1;
+      }
+
+      .pulse-ring {
+        position: absolute;
+        inset: -15px;
+        border: 2px solid rgba(125, 211, 252, 0.35);
+        border-radius: 30px;
+        animation: pulse 2.6s ease-out infinite;
+      }
+
+      .spark {
+        position: absolute;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #e2e8f0;
+        box-shadow: 0 0 18px #fff;
+        animation: sparkle 4s linear infinite;
+      }
+
+      .spark.a {
+        top: 18%;
+        left: 20%;
+      }
+
+      .spark.b {
+        top: 72%;
+        left: 76%;
+        animation-delay: 0.8s;
+      }
+
+      .spark.c {
+        top: 28%;
+        right: 18%;
+        animation-delay: 1.6s;
+      }
+
+      @keyframes drift {
+        from {
+          transform: translateY(0px) translateX(0px) scale(1);
+        }
+        to {
+          transform: translateY(-22px) translateX(15px) scale(1.08);
+        }
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(0.98);
+          opacity: 0.9;
+        }
+        70% {
+          transform: scale(1.04);
+          opacity: 0.2;
+        }
+        100% {
+          transform: scale(1.07);
+          opacity: 0;
+        }
+      }
+
+      @keyframes sparkle {
+        0%,
+        100% {
+          transform: translateY(0) scale(0.7);
+          opacity: 0.3;
+        }
+        50% {
+          transform: translateY(-18px) scale(1.2);
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="orb three"></div>
+    <div class="spark a"></div>
+    <div class="spark b"></div>
+    <div class="spark c"></div>
+
+    <main class="content">
+      <div class="pulse-ring"></div>
+      <h1>Agentic IDE is Awesome</h1>
+      <p>
+        Build faster with autonomous coding, instant feedback, and vivid developer
+        flow.
+      </p>
+    </main>
+  </body>
+</html>

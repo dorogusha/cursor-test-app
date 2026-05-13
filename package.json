@@ -1,0 +1,12 @@
+{
+  "name": "travel-ai-landing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing screen demo with Playwright video evidence",
+  "scripts": {
+    "record:evidence": "node scripts/record-video.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.54.0"
+  }
+}
